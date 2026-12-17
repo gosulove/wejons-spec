@@ -85,7 +85,25 @@ def svgc(kind,w,st): return f'<svg viewBox="0 -4 200 284" style="{st};width:{w}p
 def cal(l,t,w): return svgc('C',w,f"position:absolute;left:{l}px;top:{t}px;transform:rotate(7deg)")
 def two(p,m,sc): return {'+':(*p,sc),'−':(*m,sc)}
 L=lambda i,k:''
-scene=mkscene({'L':two((130,108),(455,120),.68),'P':two((72,240),(748,240),.53),'H':two((38,100),(336,100),.37)})
+scene=mkscene({'L':two((130,108),(455,120),.68),'P':two((72,240),(748,335),.53),'H':two((38,100),(343,222),.34)})
+# v1 tweaks: portrait sun to top-right; logo and MOE line up, more room above the grade tiles
+_sc0=_sc
+def _sc(w,h):
+    o=_sc0(w,h)
+    if w<h:
+        x,y=(818,66) if w>500 else (723,82)
+        o=o.replace('cx=650 cy=95',f'cx={x} cy={y}').replace('translate(930 70) scale(0.7)','translate(930 70) scale(0)')
+    return o
+_c90=c9
+def c9(*a):
+    k=a[2]; c=_c90(*a)
+    logo='display:block;margin:0 auto'
+    up=16 if logo in c else 8
+    c=c.replace(logo,f'display:block;margin:{-up*k}px auto')
+    if up==8: c=c.replace(f'margin:{6*k}px 0 {14*k}px',f'margin:{-2*k}px 0 {14*k}px')
+    g='<div style="display:flex;flex-wrap:wrap;'
+    assert g in c
+    return c.replace(g,g+f'margin-top:{(16 if up==16 else 12)*k}px;')
 page('W11b.html','Version 1.1 · 1 Welcome',row9(450,c9(500,38,1,.95,74),45,bub("Hi, I\'m Jons!",28,'right:68%;bottom:86%','down'))+cal(443,592,142),
   col9(265,c9(560,40,1.05,1.08,86),-10,85,bub("Hi, I\'m Jons!",26,'right:84%;top:33%','right'))+cal(610,982,128),
   col9(165,c9(340,20,.68,.68,50),-6,70,bub("Hi,<br>I\'m Jons!",14,'right:84%;top:28%','right'))+cal(255,676,88))
