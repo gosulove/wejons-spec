@@ -86,6 +86,15 @@ def cal(l,t,w): return svgc('C',w,f"position:absolute;left:{l}px;top:{t}px;trans
 def two(p,m,sc): return {'+':(*p,sc),'−':(*m,sc)}
 L=lambda i,k:''
 scene=mkscene({'L':two((130,108),(455,120),.68),'P':two((72,240),(748,335),.53),'H':two((38,100),(343,222),.34)})
+_calc0=calc
+def calc(kind):
+    o=_calc0(kind); o=o[:o.index('<rect x=36 y=112')]
+    lab=['7','8','9','4','5','6','1','2','3','+','−','=']
+    cols=['#fff']*9+['#8B5CF6','#FF7A59','#22A06B']
+    for n,(t,c) in enumerate(zip(lab,cols)):
+        x=36+(n%3)*45; y=103+(n//3)*35
+        o+=f'<rect x={x} y={y+4} width=38 height=28 rx=11 fill="#00000022"/><rect x={x} y={y} width=38 height=28 rx=11 fill="{c}"/><text x={x+19} y={y+21.5} text-anchor=middle font-family="F" font-weight=700 font-size=22 fill="{"#12395C" if c=="#fff" else "#fff"}">{t}</text>'
+    return o
 # v1 tweaks: portrait sun to top-right; logo and MOE line up, more room above the grade tiles
 _sc0=_sc
 def _sc(w,h):
