@@ -8,7 +8,7 @@ WeJons（新加坡小学数学 app）的设计图和开发 spec。iOS 与 Androi
 
 ## 设计版本
 
-正式版：**尚未选定**。每张图都含 iPad 横屏、iPad 竖屏、iPhone 竖屏。
+正式版：**Version 1.1**（草地、无 logo；Name 页与 v1.0 共用 `design/v1.0/02-name.png`）。每张图都含 iPad 横屏、iPad 竖屏、iPhone 竖屏。
 
 | 版本 | 背景 | Logo | Welcome（选年级） | Name（填名字） |
 |---|---|---|---|---|
