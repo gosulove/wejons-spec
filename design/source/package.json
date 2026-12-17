@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "dependencies": {
+    "@fontsource/dancing-script": "*",
+    "@fontsource/dm-serif-display": "*",
+    "@fontsource/fraunces": "*",
+    "@fontsource/fredoka": "*",
+    "@fontsource/gloock": "*",
+    "@fontsource/libre-baskerville": "*",
+    "@fontsource/lora": "*",
+    "@fontsource/playfair-display": "*",
+    "@fontsource/young-serif": "*",
+    "playwright-core": "*"
+  }
+}
